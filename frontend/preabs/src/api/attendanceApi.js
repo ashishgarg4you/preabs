@@ -1,21 +1,12 @@
 import axios from "axios";
 
-const API_URL = "/api/attendance";
+const API_URL = "https://preabs.onrender.com"; // deployed backend
 
-// Mark attendance
-export const markAttendance = async (attendanceData) => {
-  const { data } = await axios.post(`${API_URL}`, attendanceData);
-  return data;
-};
+export const markAttendance = (data) =>
+  axios.post(`${API_URL}/api/attendance/mark`, data);
 
-// Get daily report
-export const getDailyReport = async (date) => {
-  const { data } = await axios.get(`${API_URL}/daily`, { params: { date } });
-  return data;
-};
+export const getDailyReport = (date) =>
+  axios.get(`${API_URL}/api/attendance/daily?date=${date}`);
 
-// Get monthly report
-export const getMonthlyReport = async (month) => {
-  const { data } = await axios.get(`${API_URL}/monthly`, { params: { month } });
-  return data;
-};
+export const getMonthlyReport = (month) =>
+  axios.get(`${API_URL}/api/attendance/monthly?month=${month}`);
