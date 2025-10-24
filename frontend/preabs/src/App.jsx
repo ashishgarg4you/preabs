@@ -16,7 +16,24 @@ function App() {
       <Navbar />
       <div className="container" style={{ padding: "0 20px" }}>
         <Routes>
+
           <Route path="/login" element={!user ? <Login /> : <Navigate to="/" />} />
+<Route path="/" element={user ? <Dashboard /> : <Navigate to="/login" />} />
+<Route
+  path="/mark"
+  element={user ? <MarkAttendance /> : <Navigate to="/login" />}
+/>
+<Route
+  path="/daily"
+  element={user?.role === "manager" ? <DailyReport /> : <Navigate to="/" />}
+/>
+<Route
+  path="/monthly"
+  element={user?.role === "manager" ? <MonthlyReport /> : <Navigate to="/" />}
+/>
+
+
+          {/* <Route path="/login" element={!user ? <Login /> : <Navigate to="/" />} />
           <Route path="/" element={user ? <Dashboard /> : <Navigate to="/login" />} />
           <Route
             path="/mark"
@@ -29,7 +46,7 @@ function App() {
           <Route
             path="/monthly"
             element={user?.role === "manager" ? <MonthlyReport /> : <Navigate to="/" />}
-          />
+          /> */}
         </Routes>
       </div>
     </Router>

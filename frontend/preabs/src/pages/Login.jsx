@@ -3,6 +3,8 @@ import AuthContext from "../context/AuthContext";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
+const API_URL = "https://preabs.onrender.com"; // ✅ backend URL
+
 const Login = () => {
   const { login } = useContext(AuthContext);
   const [email, setEmail] = useState("");
@@ -11,7 +13,10 @@ const Login = () => {
 
   const handleLogin = async () => {
     try {
-      const { data } = await axios.post("/api/users/login", { email, password });
+      const { data } = await axios.post(`${API_URL}/api/users/login`, {
+        email,
+        password,
+      });
       login(data); // store user in context
       navigate("/"); // redirect to Dashboard
     } catch (err) {
