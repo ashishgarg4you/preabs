@@ -3,23 +3,28 @@ import dotenv from "dotenv";
 import cors from "cors";
 import connectDB from "./config/db.js";
 import attendanceRoutes from "./routes/attendanceRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
 import { errorHandler, notFound } from "./middleware/errorMiddleware.js";
 
 dotenv.config();
-
-// Connect to MongoDB
 connectDB();
 
 const app = express();
 
-// Middleware
-app.use(cors());
+// ✅ Enable CORS (important for Render + frontend)
+app.use(
+  cors({
+    origin: "*", // or your frontend domain
+    credentials: true,
+  })
+);
 app.use(express.json());
 
-// Routes
+// ✅ API Routes
 app.use("/api/attendance", attendanceRoutes);
+app.use("/api/users", userRoutes);
 
-// Error middleware
+// ✅ Error Handling
 app.use(notFound);
 app.use(errorHandler);
 
